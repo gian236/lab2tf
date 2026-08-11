@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Lab 2 — Wallet HD | Tech & Freedom</title>
+    <style>
+        :root {
+            --bg: #0f1412;
+            --paper: #f3efe6;
+            --card: #fbfaf6;
+            --ink: #17201c;
+            --muted: #6b746e;
+            --green: #1d4d3f;
+            --green-2: #2c6a57;
+            --gold: #c88a37;
+            --line: #d9d3c7;
+            --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            --serif: Georgia, "Times New Roman", serif;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.65
+        }
+
+        .shell {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 22px 18px 60px
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px
+        }
+
+        .course {
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--green);
+            font-size: .8rem
+        }
+
+        .labtag {
+            font: 600 .82rem var(--mono);
+            color: var(--muted)
+        }
+
+        nav {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            padding: 10px;
+            border: 1px solid var(--line);
+            background: rgba(251, 250, 246, .9);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 10px;
+            z-index: 10;
+            border-radius: 16px;
+            margin-bottom: 18px
+        }
+
+        nav a {
+            padding: 8px 11px;
+            color: var(--green);
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: .9rem
+        }
+
+        nav a:hover {
+            background: #eef2ed
+        }
+
+        .hero {
+            background: var(--green);
+            color: #fffdf8;
+            border-radius: 28px;
+            padding: 42px;
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 24px;
+            box-shadow: 0 18px 50px rgba(18, 54, 43, .16)
+        }
+
+        .eyebrow {
+            font-size: .78rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            opacity: .7
+        }
+
+        h1 {
+            font: 700 clamp(2.8rem, 7vw, 5.4rem)/.92 var(--serif);
+            margin: 12px 0 16px;
+            letter-spacing: -.03em
+        }
+
+        .hero p {
+            max-width: 720px;
+            color: #dce9e3;
+            font-size: 1.06rem
+        }
+
+        .hero-side {
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, .06);
+            align-self: stretch
+        }
+
+        .hero-side .value {
+            font: 700 1.35rem var(--serif);
+            margin-top: 5px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px
+        }
+
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px
+        }
+
+        .stat .label {
+            font-size: .72rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .stat .value {
+            margin-top: 5px;
+            font-weight: 800;
+            color: var(--green)
+        }
+
+        .section {
+            margin-top: 16px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 8px 22px rgba(23, 32, 28, .04)
+        }
+
+        .wide {
+            grid-column: 1/-1
+        }
+
+        h2 {
+            font: 700 2rem/1.05 var(--serif);
+            margin: 0 0 11px;
+            color: var(--green)
+        }
+
+        h3 {
+            margin: 18px 0 6px;
+            color: var(--green)
+        }
+
+        .lead {
+            font-size: 1.04rem
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .definition {
+            display: grid;
+            gap: 9px;
+            margin-top: 14px
+        }
+
+        .term {
+            display: grid;
+            grid-template-columns: 135px 1fr;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .term:last-child {
+            border-bottom: 0
+        }
+
+        .term b {
+            color: var(--green)
+        }
+
+        .seed {
+            font: 600 1rem/1.8 var(--mono);
+            background: #19241f;
+            color: #e4efe9;
+            border-radius: 16px;
+            padding: 18px 20px;
+            overflow: auto;
+            word-spacing: 5px
+        }
+
+        .notice {
+            margin-top: 14px;
+            padding: 13px 15px;
+            border-radius: 13px;
+            background: #eff4ef;
+            border-left: 4px solid var(--green-2)
+        }
+
+        .notice.gold {
+            background: #f6efe1;
+            border-left-color: var(--gold)
+        }
+
+        .flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 16px
+        }
+
+        .flow div {
+            padding: 15px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: #fff
+        }
+
+        .flow strong {
+            display: block;
+            color: var(--green);
+            margin-bottom: 4px
+        }
+
+        .arrow {
+            display: grid;
+            place-items: center;
+            color: var(--gold);
+            font-weight: 900
+        }
+
+        .path {
+            display: inline-block;
+            font: 600 .92rem var(--mono);
+            background: #edf2ed;
+            color: var(--green);
+            border-radius: 9px;
+            padding: 4px 8px
+        }
+
+        .table-wrap {
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            margin-top: 14px
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 72px 1.35fr 1.9fr;
+            min-width: 760px
+        }
+
+        .row>div {
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .row:last-child>div {
+            border-bottom: 0
+        }
+
+        .head {
+            background: #edf1ec;
+            color: var(--green);
+            font-weight: 800
+        }
+
+        .addr {
+            font: 500 .88rem var(--mono);
+            word-break: break-all
+        }
+
+        pre {
+            margin: 0;
+            background: #19231f;
+            color: #dbe9e2;
+            border-radius: 16px;
+            padding: 18px;
+            overflow: auto;
+            font: .9rem/1.65 var(--mono)
+        }
+
+        .code-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 14px 0
+        }
+
+        .code-tabs button {
+            background: #edf2ed;
+            color: var(--green);
+            border: 1px solid var(--line);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .code-tabs button.active {
+            background: var(--green);
+            color: #fff
+        }
+
+        .pane {
+            display: none
+        }
+
+        .pane.active {
+            display: block
+        }
+
+        .result-list {
+            display: grid;
+            gap: 10px
+        }
+
+        .result {
+            padding: 15px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: #fff
+        }
+
+        .result .key {
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .11em;
+            color: var(--muted)
+        }
+
+        .result .val {
+            font: 600 .9rem var(--mono);
+            margin-top: 5px;
+            word-break: break-all
+        }
+
+        .reflection {
+            font: 1.08rem/1.85 var(--serif);
+            color: #2b342f
+        }
+
+        footer {
+            margin-top: 16px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .9rem;
+            padding: 22px
+        }
+
+        .btnrow {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 14px
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 11px;
+            padding: 10px 14px;
+            background: var(--green);
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer
+        }
+
+        .btn.alt {
+            background: #e8ede8;
+            color: var(--green)
+        }
+
+        @media(max-width:900px) {
+
+            .hero,
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .stats {
+                grid-template-columns: 1fr
+            }
+
+            .flow {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .term {
+                grid-template-columns: 1fr;
+                gap: 4px
+            }
+        }
+
+        @media(max-width:580px) {
+            .hero {
+                padding: 28px
+            }
+
+            .flow {
+                grid-template-columns: 1fr
+            }
+
+            .row {
+                min-width: 650px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <div class="top">
+            <div class="course">Tech &amp; Freedom</div>
+            <div class="labtag">LABORATORIO 02</div>
+        </div>
+        <nav>
+            <a href="#inicio">Inicio</a><a href="#conceptos">Conceptos</a><a href="#semilla">Semilla</a><a
+                href="#derivacion">Derivación</a><a href="#direcciones">Direcciones</a><a href="#codigo">Código</a><a
+                href="#analisis">Análisis</a><a href="#conclusion">Conclusión</a>
+        </nav>
+
+        <header id="inicio" class="hero">
+            <section>
+                <div class="eyebrow">HD Wallets · BIP-39 · BIP-32 · BIP-44 · Ethereum</div>
+                <h1>Una wallet.<br>Muchas direcciones.</h1>
+                <p>Este laboratorio muestra cómo una frase semilla puede funcionar como la raíz de una wallet
+                    jerárquica. A partir de esa misma semilla se derivan distintas claves y direcciones cambiando la
+                    ruta de derivación.</p>
+            </section>
+            <aside class="hero-side">
+                <div class="eyebrow">Curso</div>
+                <div class="value">Tech &amp; Freedom</div>
+                <div class="eyebrow" style="margin-top:22px">Red</div>
+                <div class="value">Ethereum</div>
+                <div class="eyebrow" style="margin-top:22px">Herramienta</div>
+                <div class="value">Viem</div>
+            </aside>
+        </header>
+
+        <section class="stats section">
+            <div class="stat">
+                <div class="label">Semilla</div>
+                <div class="value">BIP-39</div>
+            </div>
+            <div class="stat">
+                <div class="label">Derivación</div>
+                <div class="value">BIP-32 / BIP-44</div>
+            </div>
+            <div class="stat">
+                <div class="label">Familia</div>
+                <div class="value">secp256k1</div>
+            </div>
+        </section>
+
+        <section id="conceptos" class="grid section">
+            <article class="card">
+                <h2>1. ¿Qué es una wallet HD?</h2>
+                <p class="lead">Una wallet jerárquica determinista (HD) usa una semilla como punto de partida para
+                    producir muchas claves privadas relacionadas entre sí.</p>
+                <div class="definition">
+                    <div class="term"><b>Semilla</b><span>Material de origen que permite reconstruir el árbol de
+                            claves.</span></div>
+                    <div class="term"><b>Clave privada</b><span>Clave que controla una cuenta y permite firmar.</span>
+                    </div>
+                    <div class="term"><b>Dirección</b><span>Identificador público que se obtiene a partir de la clave
+                            pública.</span></div>
+                    <div class="term"><b>Ruta</b><span>Indica la posición concreta dentro del árbol de
+                            derivación.</span></div>
+                </div>
+            </article>
+            <article class="card">
+                <h2>2. El flujo completo</h2>
+                <p>La idea central del laboratorio se puede resumir así:</p>
+                <div class="flow">
+                    <div><strong>01 · BIP-39</strong><span>Frase semilla</span></div>
+                    <div><strong>02 · BIP-32</strong><span>Árbol jerárquico</span></div>
+                    <div><strong>03 · BIP-44</strong><span>Ruta de Ethereum</span></div>
+                    <div><strong>04 · Cuenta</strong><span>Clave y dirección</span></div>
+                </div>
+                <div class="notice">Cambiar el índice final de la ruta produce otra cuenta sin cambiar la semilla.</div>
+            </article>
+        </section>
+
+        <section id="semilla" class="card section">
+            <h2>3. Frase semilla utilizada</h2>
+            <p>Para el ejercicio se utiliza una frase BIP-39 de prueba con 12 palabras.</p>
+            <div class="seed">legal winner thank year wave sausage worth useful legal winner thank yellow</div>
+            <div class="notice gold"><strong>Semilla de laboratorio.</strong> Se utiliza únicamente como vector
+                educativo y no corresponde a una wallet destinada a fondos reales.</div>
+        </section>
+
+        <section id="derivacion" class="grid section">
+            <article class="card">
+                <h2>4. Ruta de Ethereum</h2>
+                <p>La ruta utilizada para las direcciones es:</p>
+                <p><span class="path">m/44'/60'/0'/0/i</span></p>
+                <p><strong>44'</strong> corresponde al propósito BIP-44, <strong>60'</strong> al tipo de moneda de
+                    Ethereum, <strong>0'</strong> a la cuenta, <strong>0</strong> al canal de recepción y
+                    <strong>i</strong> al índice de dirección.</p>
+            </article>
+            <article class="card">
+                <h2>5. ¿Qué cambia entre una dirección y otra?</h2>
+                <p>La semilla es exactamente la misma en todos los casos. Lo que cambia es el último índice:</p>
+                <p><span class="path">m/44'/60'/0'/0/0</span></p>
+                <p><span class="path">m/44'/60'/0'/0/1</span></p>
+                <p><span class="path">m/44'/60'/0'/0/2</span></p>
+                <p class="muted">Cada posición produce una clave privada derivada diferente y, por consecuencia, una
+                    dirección diferente.</p>
+            </article>
+        </section>
+
+        <section id="direcciones" class="card section">
+            <h2>6. Direcciones derivadas</h2>
+            <p>Las cinco filas utilizan la misma frase semilla. El valor de <code>i</code> es lo único que cambia.</p>
+            <div class="btnrow"><button class="btn" id="generate">Generar direcciones</button><button class="btn alt"
+                    id="copy">Copiar semilla</button></div>
+            <div class="table-wrap" id="table">
+                <div class="row head">
+                    <div>#</div>
+                    <div>Ruta</div>
+                    <div>Dirección</div>
+                </div>
+                <div class="row">
+                    <div>0</div>
+                    <div><span class="path">m/44'/60'/0'/0/0</span></div>
+                    <div class="addr muted">Cargando...</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="codigo" class="card section">
+            <h2>7. Código</h2>
+            <div class="code-tabs">
+                <button class="active" data-pane="node">Node.js</button>
+                <button data-pane="browser">Página</button>
+            </div>
+            <div class="pane active" id="node">
+                <pre>import { mnemonicToAccount } from 'viem/accounts'
+
+const mnemonic = 'legal winner thank year wave sausage worth useful legal winner thank yellow'
+
+for (let addressIndex = 0; addressIndex &lt; 5; addressIndex++) {
+  const account = mnemonicToAccount(mnemonic, { addressIndex })
+
+  console.log(`Índice: ${addressIndex}`)
+  console.log(`Ruta: m/44'/60'/0'/0/${addressIndex}`)
+  console.log(`Dirección: ${account.address}`)
+}</pre>
+            </div>
+            <div class="pane" id="browser">
+                <pre>&lt;script type="module"&gt;
+const { mnemonicToAccount } =
+  await import('https://esm.sh/viem@2.55.10/accounts')
+
+const account = mnemonicToAccount(mnemonic, {
+  addressIndex: 0
+})
+
+console.log(account.address)
+&lt;/script&gt;</pre>
+            </div>
+            <div class="notice">La función <code>mnemonicToAccount</code> recibe la frase BIP-39 y permite seleccionar
+                el índice de dirección mediante <code>addressIndex</code>.</div>
+        </section>
+
+        <section id="analisis" class="grid section">
+            <article class="card">
+                <h2>8. Análisis</h2>
+                <div class="result-list">
+                    <div class="result">
+                        <div class="key">Origen</div>
+                        <div class="val">Una sola frase semilla</div>
+                    </div>
+                    <div class="result">
+                        <div class="key">Árbol</div>
+                        <div class="val">Derivación jerárquica determinista</div>
+                    </div>
+                    <div class="result">
+                        <div class="key">Ethereum</div>
+                        <div class="val">m/44'/60'/0'/0/i</div>
+                    </div>
+                    <div class="result">
+                        <div class="key">Resultado</div>
+                        <div class="val">Una dirección distinta por cada índice</div>
+                    </div>
+                </div>
+            </article>
+            <article class="card">
+                <h2>9. ¿Por qué es útil?</h2>
+                <p>La derivación jerárquica permite manejar varias direcciones a partir de un mismo origen
+                    criptográfico. La organización está en las rutas, no en la creación manual de una semilla diferente
+                    para cada cuenta.</p>
+                <p>Esto facilita separar identidades, usos o cuentas dentro de una misma wallet sin perder la
+                    posibilidad de recuperar todo el conjunto a partir de la semilla original.</p>
+            </article>
+        </section>
+
+        <section class="card section">
+            <h2>10. Seguridad de la semilla</h2>
+            <p>Una dirección puede compartirse para recibir fondos, pero la frase semilla debe mantenerse secreta. La
+                semilla permite reconstruir las claves derivadas y, por lo tanto, el control de las cuentas asociadas.
+            </p>
+            <div class="notice gold"><strong>La semilla es la raíz del árbol.</strong> Una dirección individual no
+                sustituye a la semilla y conocer una dirección no revela la frase semilla.</div>
+        </section>
+
+        <section class="card section">
+            <h2>11. Lo que aprendí</h2>
+            <p class="reflection">Una wallet no tiene que entenderse como una sola dirección. En una wallet HD, una
+                misma semilla puede generar muchas cuentas mediante diferentes rutas. La parte que más me ayudó a
+                entender el proceso fue ver que la dirección cambia aunque la frase semilla permanezca exactamente
+                igual. Eso significa que la semilla funciona como una raíz y las direcciones son resultados distintos
+                dentro de un mismo árbol de derivación.</p>
+        </section>
+
+        <section id="conclusion" class="card section">
+            <h2>12. Conclusión</h2>
+            <p class="lead">La práctica demuestra el flujo completo de una wallet jerárquica: una frase BIP-39 sirve
+                como punto de partida, BIP-32 organiza la derivación de claves y BIP-44 define una ruta estándar para
+                Ethereum. Al modificar el índice final se obtienen nuevas direcciones sin cambiar la semilla.</p>
+            <p>La misma semilla puede volver a generar las mismas cuentas en otro entorno compatible, siempre que se
+                utilice la misma ruta de derivación.</p>
+        </section>
+
+        <footer>Tech &amp; Freedom · Laboratorio 02 · Wallets jerárquicas y derivación de direcciones</footer>
+    </div>
+
+    <script>
+        const seed = 'legal winner thank year wave sausage worth useful legal winner thank yellow'
+        const table = document.getElementById('table')
+        const generateButton = document.getElementById('generate')
+        const copyButton = document.getElementById('copy')
+
+        async function generateAddresses() {
+            table.innerHTML = '<div class="row head"><div>#</div><div>Ruta</div><div>Dirección</div></div>'
+            try {
+                const { mnemonicToAccount } = await import('https://esm.sh/viem@2.55.10/accounts')
+                for (let i = 0; i < 5; i++) {
+                    const account = mnemonicToAccount(seed, { addressIndex: i })
+                    table.insertAdjacentHTML('beforeend', `
+          <div class="row">
+            <div>${i}</div>
+            <div><span class="path">m/44'/60'/0'/0/${i}</span></div>
+            <div class="addr">${account.address}</div>
+          </div>`)
+                }
+            } catch (error) {
+                table.insertAdjacentHTML('beforeend', '<div style="padding:16px;color:#8d4a18">No fue posible cargar Viem en este navegador.</div>')
+            }
+        }
+
+        generateButton.addEventListener('click', generateAddresses)
+        copyButton.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(seed); const old = copyButton.textContent; copyButton.textContent = 'Copiado'; setTimeout(() => copyButton.textContent = old, 1200) } catch { }
+        })
+
+        document.querySelectorAll('.code-tabs button').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.code-tabs button').forEach(b => b.classList.remove('active'))
+                document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'))
+                button.classList.add('active')
+                document.getElementById(button.dataset.pane).classList.add('active')
+            })
+        })
+
+        generateAddresses()
+    </script>
+</body>
+
+</html>
